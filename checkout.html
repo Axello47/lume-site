@@ -95,11 +95,11 @@ function form(){
 
     <fieldset><legend>Shipping address</legend>
       <div class="fields">
-        <div class="field full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-e"></p></div>
+        <div class="field full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" placeholder="First and last name" required><p class="err" id="name-e"></p></div>
         <div class="field full"><label for="addr">Address</label><input id="addr" name="addr" autocomplete="street-address" placeholder="Street and house number" required><p class="err" id="addr-e"></p></div>
-        <div class="field half"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required><p class="err" id="city-e"></p></div>
-        <div class="field half"><label for="country">Country</label><select id="country" name="country" autocomplete="country-name" required><option value="">Select</option>${COUNTRIES.map(c => `<option>${c}</option>`).join('')}</select><p class="err" id="country-e"></p></div>
-        <div class="field full"><label for="phone">Phone <span class="hint">(optional, for the courier)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field half"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" placeholder="Kigali" required><p class="err" id="city-e"></p></div>
+        <div class="field half"><label for="country">Country</label><select id="country" name="country" autocomplete="country-name" required><option value="" disabled selected>Select a country</option>${COUNTRIES.map(c => `<option>${c}</option>`).join('')}</select><p class="err" id="country-e"></p></div>
+        <div class="field full"><label for="phone">Phone <span class="hint">(optional, for the courier)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+250 7XX XXX XXX"></div>
       </div></fieldset>
 
     <fieldset><legend>Delivery</legend><div class="ship-opts">
@@ -113,7 +113,7 @@ function form(){
         <div class="field full card-in"><label for="cc">Card number</label><input id="cc" name="cc" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" required><span class="brand" id="brand"></span><p class="err" id="cc-e"></p></div>
         <div class="field half"><label for="exp">Expiry</label><input id="exp" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" required><p class="err" id="exp-e"></p></div>
         <div class="field half"><label for="cvc">CVC</label><input id="cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="3 digits" maxlength="4" required><p class="err" id="cvc-e"></p></div>
-        <div class="field full"><label for="ccname">Name on card</label><input id="ccname" name="ccname" autocomplete="cc-name" required><p class="err" id="ccname-e"></p></div>
+        <div class="field full"><label for="ccname">Name on card</label><input id="ccname" name="ccname" autocomplete="cc-name" placeholder="As printed on the card" required><p class="err" id="ccname-e"></p></div>
       </div></fieldset>
 
     <button class="btn btn-full pay" id="pay"></button>

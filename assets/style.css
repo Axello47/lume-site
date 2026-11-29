@@ -159,3 +159,18 @@ p{text-wrap:pretty}
   *,*::before,*::after{transition-duration:.01ms!important}
   .drawer,.toast{transition:opacity .2s!important}
 }
+
+/* ---------- review fixes ---------- */
+html{scrollbar-gutter:stable}
+html:has(dialog[open]){overflow:hidden}
+.drawer-body{overscroll-behavior:contain}
+.site-h,.co-h{padding-inline:max(var(--pad),calc((100% - var(--max)) / 2 + var(--pad)))}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.btn-sm{min-height:44px}
+.stepper button{width:44px;height:44px}
+.card h3 a,.crumbs a,.co-h a.back{display:inline-block;padding:11px 0;margin:-11px 0}
+.ft-col{gap:0}.ft-col a{display:inline-flex;align-items:center;min-height:44px}
+.field select:invalid{color:#8a7d77}
+@media (max-width:860px){body:has(.buy) .toast{bottom:96px}}
+.site-h.over{padding-inline:var(--pad)}
+.site-h .logo{justify-self:start}
