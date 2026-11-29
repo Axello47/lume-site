@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop the collection · Lumé</title>
+<meta name="description" content="All 14 Lumé products: serums, toners, cleansers, masks, body care and SPF.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%232a2422'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23f2ece6' font-family='Georgia'>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.shop-top{max-width:var(--max);margin:0 auto;padding:clamp(48px,7vw,88px) var(--pad) 0}
+.shop-top .h{font-size:clamp(40px,6vw,80px)}
+.bar{position:sticky;top:81px;z-index:5;background:var(--page);max-width:var(--max);margin:32px auto 0;padding:14px var(--pad);display:flex;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px;padding:4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chip:hover{border-color:var(--ink-0)}
+.chip[aria-pressed=true]{background:var(--ink-0);border-color:var(--ink-0);color:#fff}
+.chip span{opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+.sort{display:flex;align-items:center;gap:8px;font-size:14px;flex:none}
+.sort select{min-height:40px;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;background:var(--page);cursor:pointer}
+.result{max-width:var(--max);margin:0 auto;padding:28px var(--pad) clamp(72px,10vw,120px)}
+.result-n{font-size:14px;color:var(--mute);margin-bottom:24px}
+.grid .card{animation:rise .5s var(--ease) both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.grid .card{animation:none}}
+@media (max-width:860px){.bar{top:73px;flex-direction:column;align-items:stretch;gap:12px}.sort{justify-content:flex-end}}
+</style>
+</head>
+<body>
+<header class="site-h" id="site-header"></header>
+<main>
+  <div class="shop-top">
+    <h1 class="h" id="title">The collection</h1>
+    <p class="lede" id="sub">Fourteen formulas, each built around one botanical. Mix them into a routine or start with a single serum.</p>
+  </div>
+  <div class="bar">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <label class="sort">Sort <select id="sort">
+      <option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="name">Name, A–Z</option>
+    </select></label>
+  </div>
+  <div class="result">
+    <p class="result-n" id="n" role="status"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<footer class="site-f" id="site-footer"></footer>
+<script src="assets/store.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+let cat = CATS.includes(params.get('cat')) ? params.get('cat') : 'All', sort = 'featured';
+const chips = document.getElementById('chips');
+['All', ...CATS].forEach(c => {
+  const n = c === 'All' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === c).length;
+  chips.insertAdjacentHTML('beforeend', `<button class="chip" data-c="${c}">${c}<span>${n}</span></button>`);
+});
+chips.onclick = e => { const b = e.target.closest('.chip'); if (!b) return; cat = b.dataset.c; render(true); };
+document.getElementById('sort').onchange = e => { sort = e.target.value; render(); };
+function render(push){
+  [...chips.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cat));
+  let list = PRODUCTS.filter(p => cat === 'All' || p.cat === cat);
+  if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
+  if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
+  if (sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+  document.getElementById('grid').innerHTML = list.map((p, i) => card(p).replace(`style="--bg`, `style="--i:${i};--bg`)).join('');
+  document.getElementById('n').textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;
+  document.getElementById('title').textContent = cat === 'All' ? 'The collection' : cat;
+  document.title = `${cat === 'All' ? 'Shop the collection' : cat} · Lumé`;
+  if (push){ const u = new URL(location); cat === 'All' ? u.searchParams.delete('cat') : u.searchParams.set('cat', cat); history.replaceState(null, '', u); }
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FAQ, shipping &amp; returns · Lumé</title>
+<meta name="description" content="Answers on Lumé orders, shipping, returns, ingredients and payment.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%232a2422'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23f2ece6' font-family='Georgia'>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.faq{max-width:var(--max);margin:0 auto;padding:clamp(48px,7vw,88px) var(--pad) clamp(72px,10vw,120px);display:grid;grid-template-columns:240px 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.faq-top{grid-column:1/-1}
+.faq-top .h{font-size:clamp(40px,6vw,80px)}
+.toc{position:sticky;top:110px;display:flex;flex-direction:column;gap:4px}
+.toc a{text-decoration:none;padding:10px 14px;border-radius:10px;font-size:15px;color:var(--mute);transition:background .2s,color .2s}
+.toc a:hover,.toc a.on{background:var(--alt);color:var(--ink-0)}
+.group{scroll-margin-top:110px}
+.group+.group{margin-top:72px}
+.group h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,38px);margin-bottom:12px}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:17px;font-weight:500}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;transition:rotate .3s var(--ease)}
+.qa details[open] summary::after{rotate:45deg}
+.qa .in{padding:0 0 22px;color:var(--mute);line-height:1.65;max-width:64ch}
+.rates{width:100%;border-collapse:collapse;margin:8px 0 28px;font-size:15px}
+.rates th,.rates td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.rates th{font-weight:500;font-size:14px;color:var(--mute)}
+.rates td:last-child,.rates th:last-child{text-align:right;padding-right:0}
+.callout{background:var(--alt);border-radius:18px;padding:28px;margin-top:24px;line-height:1.6}
+.callout strong{font-weight:500}
+@media (max-width:860px){.faq{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap}.toc a{background:var(--alt)}}
+</style>
+</head>
+<body>
+<header class="site-h" id="site-header"></header>
+<main class="faq">
+  <div class="faq-top"><h1 class="h">Questions, answered.</h1>
+    <p class="lede">Everything about orders, shipping, returns and our formulas. Can't find it here? Message us on Instagram and a real person will reply within a day.</p></div>
+  <nav class="toc" aria-label="FAQ sections"><a href="#orders">Orders</a><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#products">Products &amp; skin</a><a href="#payment">Payment</a></nav>
+  <div>
+    <section class="group" id="orders"><h2>Orders</h2><div class="qa">
+      <details><summary>Do I need an account to order?</summary><div class="in">No. You check out as a guest with just your email. We send your order confirmation and tracking updates there.</div></details>
+      <details><summary>How do I track my order?</summary><div class="in">After checkout you get an order number that starts with LUM. Order tracking by email is coming soon. Until then, message us with your order number and we'll update you.</div></details>
+      <details><summary>Can I change or cancel my order?</summary><div class="in">Yes, within 2 hours of ordering. After that it's usually packed. Message us with your order number as soon as you can.</div></details>
+    </div></section>
+
+    <section class="group" id="shipping"><h2>Shipping</h2>
+      <table class="rates"><thead><tr><th>Method</th><th>Delivery time</th><th>Cost</th></tr></thead><tbody>
+        <tr><td>Standard</td><td>3–6 business days</td><td>$5 · free over $60</td></tr>
+        <tr><td>Express</td><td>1–2 business days</td><td>$14</td></tr>
+        <tr><td>International</td><td>7–14 business days</td><td>$18</td></tr></tbody></table>
+      <div class="qa">
+        <details><summary>When will my order ship?</summary><div class="in">Orders placed before 2 pm ship the same business day. Anything later ships the next business day.</div></details>
+        <details><summary>Do you ship internationally?</summary><div class="in">Yes, to most countries. Duties and import taxes may be charged on delivery and are the buyer's responsibility.</div></details>
+      </div></section>
+
+    <section class="group" id="returns"><h2>Returns</h2><div class="qa">
+      <details open><summary>What is your return policy?</summary><div class="in">You have 30 days from delivery to return any product, even if it's opened. We refund the full price to your original payment method within 5 business days of receiving it.</div></details>
+      <details><summary>How do I start a return?</summary><div class="in">Message us with your order number and which items you're returning. We'll send a prepaid label for orders over $60. Under $60, return shipping is $5, taken from your refund.</div></details>
+      <details><summary>What if my product arrives damaged?</summary><div class="in">Send us a photo within 7 days and we'll send a replacement right away. You don't need to return the damaged item.</div></details>
+    </div>
+    <p class="callout"><strong>The short version:</strong> if it doesn't suit your skin, send it back within 30 days and you get your money back.</p></section>
+
+    <section class="group" id="products"><h2>Products &amp; skin</h2><div class="qa">
+      <details><summary>Which serum should I start with?</summary><div class="in">For one product, choose the Vitamin C Glow Serum in the morning. Dry skin does better with Rose, sensitive or red skin with Aloe, and oily skin with Niacinamide.</div></details>
+      <details><summary>Can I use Vitamin C and Retinol together?</summary><div class="in">Yes, at different times. Use Vitamin C in the morning and Retinol at night, and wear SPF every day.</div></details>
+      <details><summary>Are your products vegan and cruelty-free?</summary><div class="in">Nothing is tested on animals. Every formula is vegan except the Overnight Recovery Mask, which contains beeswax.</div></details>
+      <details><summary>How long does a bottle last?</summary><div class="in">A 30 ml serum lasts about 2 months with daily use. Once opened, use it within 12 months.</div></details>
+      <details><summary>Are they safe during pregnancy?</summary><div class="in">Most are, but avoid the Retinol Night Serum. Check with your doctor if you're unsure about any ingredient.</div></details>
+    </div></section>
+
+    <section class="group" id="payment"><h2>Payment</h2><div class="qa">
+      <details><summary>Which payment methods do you accept?</summary><div class="in">Visa, Mastercard and American Express. Prices are in US dollars.</div></details>
+      <details><summary>Is checkout secure?</summary><div class="in">Card details are never stored on this site. Note: this is currently a demo store, so no card is actually charged.</div></details>
+    </div></section>
+  </div>
+</main>
+<footer class="site-f" id="site-footer"></footer>
+<script src="assets/store.js"></script>
+<script>
+const links = [...document.querySelectorAll('.toc a')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('.group').forEach(g => io.observe(g));
+</script>
+</body>
+</html>

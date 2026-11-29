@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout · Lumé</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%232a2422'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23f2ece6' font-family='Georgia'>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.co-h{display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);border-bottom:1px solid var(--line)}
+.co-h a.back{font-size:14px;text-underline-offset:4px}
+.co{max-width:var(--max);margin:0 auto;padding:clamp(32px,5vw,64px) var(--pad) 96px;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
+.co h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4vw,48px);margin-bottom:8px}
+.demo{display:flex;gap:10px;align-items:flex-start;background:#fff4d6;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;margin:20px 0 8px;color:#5c4a0c}
+fieldset{border:0;margin-top:36px}
+legend{font-family:var(--serif);font-size:24px;margin-bottom:6px}
+.leg-note{font-size:14px;color:var(--mute);margin-bottom:18px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+.ship-opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1.5px solid #cdbfb6;border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:has(input:checked){border-color:var(--ink-0);background:#fff}
+.opt input{accent-color:var(--ink-0);width:18px;height:18px}
+.opt span{flex:1;display:flex;flex-direction:column;font-size:15px;font-weight:500}
+.opt small{font-weight:400;color:var(--mute);font-size:13px}
+.opt b{font-weight:500}
+.card-in{position:relative}
+.card-in input{padding-right:70px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.brand{position:absolute;right:12px;bottom:13px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:6px;background:var(--alt);color:var(--mute);opacity:0;transition:opacity .2s}
+.brand.on{opacity:1}
+.pay{margin-top:32px;min-height:56px;font-size:16px}
+.secure{font-size:13px;color:var(--mute);text-align:center;margin-top:12px}
+.sum{position:sticky;top:24px;background:#fff;border-radius:24px;padding:28px}
+.sum h2{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:8px}
+.sum .line{grid-template-columns:64px 1fr auto}
+.sum .line-ph{width:64px;height:76px}
+.sum .line-ph{position:relative}
+.qbadge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:11px;background:var(--ink-0);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.tot{display:grid;gap:10px;padding-top:18px;font-size:15px}
+.tot div{display:flex;justify-content:space-between}
+.tot .grand{font-size:18px;font-weight:500;padding-top:12px;border-top:1px solid var(--line);margin-top:4px}
+.tot .grand strong{font-family:var(--serif);font-weight:400;font-size:26px}
+.done{max-width:640px;margin:0 auto;padding:clamp(56px,9vw,112px) var(--pad);text-align:center}
+.tick{width:72px;height:72px;border-radius:50%;background:#dcebd9;color:var(--ok);display:grid;place-items:center;margin:0 auto 28px}
+.tick path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h1:focus{outline:none}.done h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,56px);line-height:1.05}
+.done .lede{margin:16px auto 0}
+.ord{display:inline-block;margin-top:28px;padding:14px 22px;border-radius:14px;background:var(--alt);font-size:15px}
+.ord strong{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:.04em;margin-left:6px}
+.done .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+@media (prefers-reduced-motion:reduce){.tick path{animation:none;stroke-dashoffset:0}}
+@media (max-width:900px){.co{grid-template-columns:1fr}.sum{position:static;order:-1}}
+@media (max-width:520px){.fields{grid-template-columns:1fr}.fields .half{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="co-h"><a class="logo" href="index.html">Lumé</a><a class="back" href="shop.html">Continue shopping</a></header>
+<main id="main"></main>
+<script src="assets/store.js"></script>
+<script>
+const main = document.getElementById('main');
+const COUNTRIES = ['Rwanda','Kenya','Uganda','Tanzania','Burundi','United States','United Kingdom','Canada','France','Germany','Other'];
+let shipMethod = 'standard';
+
+function shipCost(sub){ return shipMethod === 'express' ? 14 : shipMethod === 'intl' ? 18 : (sub >= FREE_SHIP ? 0 : SHIP); }
+
+function summary(){
+  const lines = Bag.lines(), sub = Bag.subtotal(), sh = shipCost(sub);
+  return `<h2>Order summary</h2><ul class="lines">${lines.map(({ p, qty }) => `<li class="line">
+      <span class="line-ph" style="--bg:${p.bg}"><img src="${p.img}" alt="" width="64" height="64"><span class="qbadge" aria-label="Quantity ${qty}">${qty}</span></span>
+      <div class="line-tx"><span style="font-size:15px;color:var(--ink-0);font-weight:500">${p.name}</span><span>${p.size}</span></div>
+      <span class="line-price">${money(p.price * qty)}</span></li>`).join('')}</ul>
+    <div class="tot"><div><span>Subtotal</span><span>${money(sub)}</span></div>
+      <div><span>Shipping</span><span>${sh ? money(sh) : 'Free'}</span></div>
+      <div class="grand"><span>Total</span><strong>${money(sub + sh)}</strong></div></div>`;
+}
+
+function emptyState(){
+  main.innerHTML = `<div class="done"><h1>Your bag is empty.</h1><p class="lede">Add something you love, then come back to check out.</p><div class="acts"><a class="btn" href="shop.html">Browse the collection</a></div></div>`;
+}
+
+function form(){
+  const sub = Bag.subtotal();
+  main.innerHTML = `<div class="co">
+  <form id="f" novalidate>
+    <h1>Checkout</h1>
+    <p class="demo" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span><strong>Demo store.</strong> No card is charged. You can test with 4242 4242 4242 4242, any future date and any CVC.</span></p>
+
+    <fieldset><legend>Contact</legend><p class="leg-note">No account needed. We'll email your receipt and tracking updates here.</p>
+      <div class="fields"><div class="field full"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><p class="err" id="email-e"></p></div></div></fieldset>
+
+    <fieldset><legend>Shipping address</legend>
+      <div class="fields">
+        <div class="field full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-e"></p></div>
+        <div class="field full"><label for="addr">Address</label><input id="addr" name="addr" autocomplete="street-address" placeholder="Street and house number" required><p class="err" id="addr-e"></p></div>
+        <div class="field half"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required><p class="err" id="city-e"></p></div>
+        <div class="field half"><label for="country">Country</label><select id="country" name="country" autocomplete="country-name" required><option value="">Select</option>${COUNTRIES.map(c => `<option>${c}</option>`).join('')}</select><p class="err" id="country-e"></p></div>
+        <div class="field full"><label for="phone">Phone <span class="hint">(optional, for the courier)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      </div></fieldset>
+
+    <fieldset><legend>Delivery</legend><div class="ship-opts">
+      <label class="opt"><input type="radio" name="ship" value="standard" checked><span>Standard<small>3–6 business days</small></span><b>${sub >= FREE_SHIP ? 'Free' : money(SHIP)}</b></label>
+      <label class="opt"><input type="radio" name="ship" value="express"><span>Express<small>1–2 business days</small></span><b>$14</b></label>
+      <label class="opt"><input type="radio" name="ship" value="intl"><span>International<small>7–14 business days</small></span><b>$18</b></label>
+    </div></fieldset>
+
+    <fieldset><legend>Payment</legend><p class="leg-note">Visa, Mastercard or American Express.</p>
+      <div class="fields">
+        <div class="field full card-in"><label for="cc">Card number</label><input id="cc" name="cc" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" maxlength="23" required><span class="brand" id="brand"></span><p class="err" id="cc-e"></p></div>
+        <div class="field half"><label for="exp">Expiry</label><input id="exp" name="exp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" required><p class="err" id="exp-e"></p></div>
+        <div class="field half"><label for="cvc">CVC</label><input id="cvc" name="cvc" inputmode="numeric" autocomplete="cc-csc" placeholder="3 digits" maxlength="4" required><p class="err" id="cvc-e"></p></div>
+        <div class="field full"><label for="ccname">Name on card</label><input id="ccname" name="ccname" autocomplete="cc-name" required><p class="err" id="ccname-e"></p></div>
+      </div></fieldset>
+
+    <button class="btn btn-full pay" id="pay"></button>
+    <p class="secure">Card details stay in your browser and are never stored.</p>
+  </form>
+  <aside class="sum" id="sum" aria-label="Order summary">${summary()}</aside></div>`;
+  wire();
+}
+
+const digits = v => v.replace(/\D/g, '');
+const brandOf = n => /^3[47]/.test(n) ? 'AMEX' : /^4/.test(n) ? 'VISA' : /^(5[1-5]|2[2-7])/.test(n) ? 'MC' : '';
+function luhn(n){ let s = 0, alt = false; for (let i = n.length - 1; i >= 0; i--){ let d = +n[i]; if (alt){ d *= 2; if (d > 9) d -= 9; } s += d; alt = !alt; } return s % 10 === 0; }
+
+const rules = {
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Enter an email like you@example.com.',
+  name: v => v.trim().length > 1 || 'Enter your full name.',
+  addr: v => v.trim().length > 4 || 'Enter your street address.',
+  city: v => v.trim().length > 1 || 'Enter your city.',
+  country: v => !!v || 'Choose a country.',
+  cc: v => { const n = digits(v); if (n.length < 13) return 'Enter the full card number.'; if (!brandOf(n)) return 'We accept Visa, Mastercard and American Express.'; return luhn(n) || 'That card number isn\'t valid. Check for a typo.'; },
+  exp: v => { const m = v.match(/^(\d{2})\s*\/\s*(\d{2})$/); if (!m) return 'Use the format MM / YY.'; const mo = +m[1], yr = 2000 + +m[2]; if (mo < 1 || mo > 12) return 'The month must be 01 to 12.';
+    const now = new Date(); return (yr > now.getFullYear() || (yr === now.getFullYear() && mo >= now.getMonth() + 1)) || 'This card has expired.'; },
+  cvc: v => { const need = brandOf(digits(document.getElementById('cc').value)) === 'AMEX' ? 4 : 3; return digits(v).length === need || `Enter the ${need}-digit code on your card.`; },
+  ccname: v => v.trim().length > 1 || 'Enter the name shown on the card.',
+};
+function check(id){
+  const el = document.getElementById(id), r = rules[id](el.value), e = document.getElementById(id + '-e'), f = el.closest('.field');
+  if (r === true){ f.removeAttribute('data-invalid'); el.removeAttribute('aria-invalid'); e.textContent = ''; return true; }
+  f.setAttribute('data-invalid', ''); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id + '-e'); e.textContent = r; return false;
+}
+
+function payLabel(){ const sub = Bag.subtotal(); document.getElementById('pay').textContent = `Pay ${money(sub + shipCost(sub))}`; }
+
+function wire(){
+  const f = document.getElementById('f');
+  payLabel();
+  Object.keys(rules).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('blur', () => el.value && check(id));
+    el.addEventListener('input', () => el.closest('.field').hasAttribute('data-invalid') && check(id));
+  });
+  const cc = document.getElementById('cc'), brand = document.getElementById('brand');
+  cc.addEventListener('input', () => {
+    const n = digits(cc.value).slice(0, 19), b = brandOf(n);
+    cc.value = b === 'AMEX' ? n.replace(/^(\d{0,4})(\d{0,6})(\d{0,5}).*/, (_, a, c, d) => [a, c, d].filter(Boolean).join(' ')) : n.replace(/(\d{4})(?=\d)/g, '$1 ');
+    brand.textContent = b; brand.classList.toggle('on', !!b);
+  });
+  const exp = document.getElementById('exp');
+  exp.addEventListener('input', e => {
+    let n = digits(exp.value).slice(0, 4);
+    if (n.length === 1 && +n > 1) n = '0' + n;
+    exp.value = n.length > 2 ? n.slice(0, 2) + ' / ' + n.slice(2) : (n.length === 2 && e.inputType !== 'deleteContentBackward' ? n + ' / ' : n);
+  });
+  document.getElementById('cvc').addEventListener('input', e => e.target.value = digits(e.target.value).slice(0, 4));
+  f.addEventListener('change', e => { if (e.target.name === 'ship'){ shipMethod = e.target.value; document.getElementById('sum').innerHTML = summary(); payLabel(); } });
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(id => !check(id));
+    if (bad.length){ document.getElementById(bad[0]).focus(); toast(bad.length === 1 ? 'Check the highlighted field.' : `Check the ${bad.length} highlighted fields.`); return; }
+    const btn = document.getElementById('pay'); btn.disabled = true; btn.textContent = 'Processing…';
+    setTimeout(() => place(new FormData(f)), 1400);
+  });
+}
+
+function place(fd){
+  const sub = Bag.subtotal(), total = sub + shipCost(sub);
+  const id = 'LUM-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+  const order = { id, email: fd.get('email').trim(), items: Bag.get(), total, ship: shipMethod, at: new Date().toISOString() };
+  const orders = JSON.parse(localStorage.getItem('lume.orders') || '[]'); orders.push(order); localStorage.setItem('lume.orders', JSON.stringify(orders));
+  Bag.clear();
+  document.title = 'Order confirmed · Lumé';
+  scrollTo(0, 0);
+  main.innerHTML = `<div class="done">
+    <div class="tick"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 tabindex="-1" id="ok">Thank you. Your order is in.</h1>
+    <p class="lede">We'll email your receipt to <strong>${order.email.replace(/</g, '&lt;')}</strong>, and tracking updates will go there once your order ships.</p>
+    <p class="ord">Order number<strong>${id}</strong></p>
+    <p class="lede">Total paid: ${money(total)} · ${shipMethod === 'express' ? 'Express, 1–2 business days' : shipMethod === 'intl' ? 'International, 7–14 business days' : 'Standard, 3–6 business days'}</p>
+    <div class="acts"><a class="btn" href="shop.html">Keep shopping</a><a class="btn btn-ghost" href="faq.html#orders">Order help</a></div></div>`;
+  document.getElementById('ok').focus();
+}
+
+Bag.lines().length ? form() : emptyState();
+</script>
+</body>
+</html>
